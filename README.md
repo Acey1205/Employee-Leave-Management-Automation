@@ -4,7 +4,34 @@
 
 A lightweight leave-management system originally designed, developed and deployed by Syed Asad Ali Shah during an Oracle NetSuite technical internship at Keystone Consulting. The author continues to provide occasional maintenance when requested. This independent portfolio adaptation contains fictional data and no live company deployment configuration.
 
-## What it does
+## Versions
+
+| Version | Status | Source |
+|---|---|---|
+| 1.0 | Original operational implementation (deployed in 2026) | [Legacy source and notes](versions/v1.0/README.md) |
+| 2.0 | In development — independent portfolio adaptation | [Current source](src/Code.gs) · [Setup guide](docs/Setup-Guide.md) |
+
+Version 1.0 was built around the original organisation's requirements and remains separate from this repository. Its archived source has had the live deployment URL removed. Version 2.0 introduces selected improvements for future implementations; it has not been deployed to the original organisation.
+
+## What's changed in version 2.0
+
+| Feature | Version 1.0 | Version 2.0 |
+|---|---|---|
+| Employee directory and reporting hierarchy | Spreadsheet-managed | Preserved |
+| Full and half-day leave | Supported | Preserved, with additional date validation |
+| Holiday calendar | Hardcoded gazetted dates | Editable Holidays worksheet |
+| Timezone | Mixed local offsets and formatting zones | Pakistan business timezone, consistent calendar-date arithmetic |
+| Annual entitlement | Employee anniversary, calculated relative to today | Employee anniversary, calculated relative to requested leave date |
+| Cross-anniversary requests | No explicit split validation | Separate requests required |
+| Approval links | Row-based approve/reject links | Unique tokens and explicit confirmation |
+| Quota check | At submission | At submission and approval |
+| Reminder | Daily pending-request check | One reminder two days before leave, for eligible requests |
+| Form and trigger setup | Manual | Setup helper functions |
+| Email delivery | Normal delivery | OFF, TEST and LIVE modes |
+
+The original design prioritised operational simplicity and nontechnical administration. Version 2.0 maintains that approach while providing a more configurable foundation for future custom implementations. It is currently in development; live Google Workspace integration has not been validated.
+
+## What it does (version 2.0)
 
 - Collects leave requests through Google Forms and records them in Sheets.
 - Calculates working days, excluding weekends and an editable holiday calendar; supports full days and both half-day shifts (09:00–13:00 and 13:00–17:00 Pakistan time).
@@ -41,10 +68,6 @@ Download the [example workbook](demo/Employee_Leave_Demo.xlsx) and see [setup in
 ## Design rationale and scope
 
 The original organisation requested a lightweight workflow that HR could administer without programming skills. A spreadsheet-based reporting hierarchy and email approval links were chosen for simplicity. The portfolio edition improves date handling, configurable holidays, quota validation and link confirmation without requiring a separate database or HR portal. Link possession is not identity verification; consult the documented limitations before any production use. The original deployment is not modified by this repository.
-
-## Verification
-
-26 offline tests passed under Node.js 22 using simulated Google services. Workbook examples were evaluated and checked for formula errors. Live Google Workspace deployment, Forms linkage, real email delivery, permissions and scheduling have not been exercised in an authorised test environment. This is a demonstrable portfolio adaptation, not a certified production release.
 
 ## Author and commercial enquiries
 
