@@ -1,27 +1,18 @@
-# Setup guide
+# Version 1.0 — setup and demonstration
 
-Use a new test Google account or an authorised workspace, never the original company deployment. Only fictional data should be entered during evaluation.
+This branch contains the original developer copy, not an export of the deployed HR account. The deployment URL is replaced with a placeholder. The workbook template is generated using the included `src/CreateDemoWorkbook.gs` helper; it contains fictional data only. No live integration testing has been performed on this archived copy.
 
-1. Download `demo/Employee_Leave_Demo.xlsx`. Upload it to Google Drive, open with Google Sheets, and save as a native Google Sheets file. Retain the Read Me, Employees, Holidays, Settings and Examples tabs. The Examples tab is a historical illustrative ledger, not live submissions.
-2. Open Extensions > Apps Script in the new spreadsheet. Replace the default script with `src/Code.gs`. In Project Settings enable showing `appsscript.json` and copy the provided manifest. Both spreadsheet and project time zones should be Asia/Karachi.
-3. Run `createLeaveForm` from the editor and accept the requested permissions. It generates the six questions in the correct order and connects a new Google Form to this spreadsheet. Find its edit and respondent URLs in the execution log. If Google Forms requires publishing, publish it with access restricted to intended testers. Do not enable automatic email collection (the form has an explicit email question).
-4. Return to the spreadsheet, select the newly created Form Responses tab, then run `prepareResponseSheet` in Apps Script. It verifies the first seven columns, renames the tab to Form Responses 4, adds H:R and hides the approval-token column. Do this before submitting any test requests. If automatic header naming differs, compare the seven headers with HEADERS in Code.gs; do not reorder the form questions.
-5. Deploy > New deployment > Web app. Choose execute as the owner; choose an access policy appropriate to your test workspace. Restrict access where possible. Access policies are separate from per-supervisor identity verification. Copy the deployed /exec URL (not /dev) to Settings > WEB_APP_URL. Use only your own demo URL.
-6. Set MAIL_MODE to TEST and TEST_EMAIL to a mailbox you control, or leave OFF for silent ledger checks. The .invalid example addresses must never be used for actual mail delivery. TEST sends all messages solely to the test address and omits normal CCs.
-7. Run `installTriggers`. Verify two installable triggers exist: onFormSubmit, From spreadsheet / On form submit; processSupervisorReminders, time-driven daily at approximately 09:00–10:00 Pakistan time. Authorise as needed. Do not manually run onFormSubmit (it needs an event). Google controls the precise execution minute.
-8. Submit a test request using a fictional employee email from Employees, on a working day within one entitlement period. In TEST mode the supervisor and HR messages arrive at your own mailbox. Open the approval link, confirm, and verify status and remaining quota. Submit another request and reject it. Repeat with half-days, an invalid range, and insufficient quota. Compare with the expected rules. For reminder integration testing, submit at least three calendar days before a working leave date and inspect the daily trigger two days before the start.
+## 1. Create the workbook
+Create a blank Google spreadsheet, open Extensions > Apps Script, paste the contents of CreateDemoWorkbook.gs into a temporary script file, and run createV1DemoWorkbook. This creates Employees, Examples and a header-only Form Responses 4 tab. The Examples tab is an illustrative ledger; it is not used by the production script. It uses the original TODAY-based entitlement formulas. Dates in the examples follow the current year; approved days in column I represent values written by the original script. To export an Excel copy, choose File > Download > Microsoft Excel (.xlsx).
 
-## Column contract
+## 2. Connect a form
+Create a Google Form with questions in this order: Leave Type (choice), From Date (date), To Date (date), Reasoning/Comments (paragraph), Email Address (email text), Leave Category (choice: Full Day, Half Day: First Half, Half Day: Second Half). Disable automatic email collection. Link the form to the spreadsheet; Google creates a new response tab. Delete the empty template Form Responses 4 and rename the actual linked response tab Form Responses 4. Copy H1:Q1 from Examples to the live response tab. Copy H2:M2 formulas from Examples to the corresponding response row before testing; extend formulas to new rows as needed, without inserting blank prefilled rows that interfere with Forms. Column I is overwritten by the submission script. Formula propagation for future submissions must be configured and tested in Sheets.
 
-| Columns | Role |
-|---|---|
-| A:G | Timestamp, leave type, from date, to date, reason, email, category; supplied by Forms |
-| H:M | Name lookup, days requested, entitlement start, approved leave used, remaining balance, advisory quota/validity status; populated as formulas by onFormSubmit |
-| N:Q | Supervisor decision, reserved HR approval field, final status, reminder flag |
-| R | Unique approval token, hidden for convenience only; spreadsheet permissions remain essential |
+## 3. Configure script and triggers
+Paste src/Code.gs into the bound Apps Script project. Deploy a web app with an access policy appropriate for an isolated test account, running as the owner. Replace the placeholder WEB_APP_URL with the resulting /exec URL and update the deployment. Set the spreadsheet/project timezones consistently with the archived developer copy's date handling; the original uses Asia/Singapore formatting and Pakistan offsets and may have edge cases. Use controlled test mailboxes instead of fictional .invalid addresses before running triggers. Never use real employee information for evaluation.
 
-The script is authoritative for validation; formulas are a transparent ledger view. The examples use bounded ranges, the live formula uses whole columns for the request ledger. Do not prefill blank live rows; formulas are added per submission. Do not rename tabs or change column ordering.
+Install the spreadsheet On form submit trigger for onFormSubmit and a daily time-driven trigger for processSupervisorReminders. The original trial screenshot used a 9–10 AM window in GMT+08:00. Verify the desired business timezone and schedule. The original reminder condition is not exactly a two-day-before schedule.
 
-## Shutdown
+## 4. Examples and limitations
+The example ledger illustrates full-day approval, half-day approval, supervisor rejection, quota rejection, and pending approval. Only approved rows contribute to the balance. Weekends are excluded by NETWORKDAYS for multi-day spreadsheet estimates; the original script overwrites I using its hardcoded holiday list. Half-day and single-day holiday edge cases remain as originally implemented. The original developer copy is retained for historical reference, not recommended for a new operational deployment. Row-based approval URLs do not independently authenticate supervisors; links may be forwarded or manipulated. Dates, holidays and quota policies need review before use. See the enhanced branch for the independent development version.
 
-Remove the two installable triggers and disable the demo web-app deployment when finished. Restrict or delete the test Form and spreadsheet according to your test-data retention policy. Do not set LIVE until the organisation has completed its own security and integration acceptance tests.
