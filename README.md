@@ -8,10 +8,10 @@ A lightweight leave-management system originally designed, developed and deploye
 
 | Version | Status | Source |
 |---|---|---|
-| 1.0 | Original operational implementation (deployed in 2026) | [Legacy source and notes](versions/v1.0/README.md) |
+| 1.0 | Original operational implementation (deployed in 2026) | [Version 1.0 branch](../../tree/v1.0) |
 | 2.0 | In development — independent portfolio adaptation | [Current source](src/Code.gs) · [Setup guide](docs/Setup-Guide.md) |
 
-Version 1.0 was built around the original organisation's requirements and remains separate from this repository. Its archived source has had the live deployment URL removed. Version 2.0 introduces selected improvements for future implementations; it has not been deployed to the original organisation.
+Version 1.0 is archived on its own branch, based on the original developer copy. Its deployment URL has been replaced with a placeholder. Version 2.0 introduces selected improvements for future implementations; it has not been deployed to the original organisation.
 
 ## What's changed in version 2.0
 
