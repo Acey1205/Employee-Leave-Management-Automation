@@ -1,6 +1,6 @@
 # Employee Leave Management Automation — v1.0
 
-Original developer copy by Syed Asad Ali Shah, developed for an operational HR workflow in 2025–2026. This archive preserves the original logic with the deployment URL removed. It is not a copy of the HR account or its live data.
+Original developer copy by Syed Asad Ali Shah, first deployed in December 2025 for an operational HR workflow. This archive preserves the original logic with the deployment URL removed. It is not a copy of the HR account or its live data.
 
 - [Original source](src/Code.gs)
 - [Setup and examples](docs/Setup-Guide.md)
